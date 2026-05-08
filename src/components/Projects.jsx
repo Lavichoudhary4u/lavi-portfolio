@@ -9,22 +9,35 @@ const Projects = () => {
 
   const projects = [
     {
+      title: 'StudyBridge',
+      description: 'An educational platform currently in development to help students access learning resources seamlessly. Features include organized study notes, curated YouTube videos, and educational content all in one place for enhanced learning experience.',
+      tech: ['React', 'JavaScript', 'YouTube API', 'In Progress'],
+      gradient: 'from-indigo-500 to-blue-600',
+      status: 'In Development',
+    },
+    {
       title: 'Restaurant Management System',
       description: 'A comprehensive restaurant management application where restaurants can view and manage customer orders in real-time. Features include order tracking, status updates, and an intuitive dashboard for efficient restaurant operations.',
-      tech: ['React', 'Node.js', 'JavaScript', 'RBAC'],
+      tech: ['React', 'Node.js', 'JavaScript', 'CSS'],
       gradient: 'from-orange-500 to-red-600',
+    },
+    {
+      title: 'Service Website with WhatsApp API',
+      description: 'Professional service booking website integrated with WhatsApp API for instant notifications. When customers place orders, automatic WhatsApp notifications are sent to the registered service company number for immediate response.',
+      tech: ['React', 'WhatsApp API', 'Node.js', 'Notifications'],
+      gradient: 'from-green-500 to-emerald-600',
+    },
+    {
+      title: 'RBAC Implementation Website',
+      description: 'Secure web application implementing Role-Based Access Control (RBAC) system. Features different user roles with specific permissions, ensuring proper authorization and data security across the platform.',
+      tech: ['React', 'RBAC', 'Authentication', 'Security'],
+      gradient: 'from-purple-500 to-pink-600',
     },
     {
       title: 'Li-Fi Research Project',
       description: 'Academic research project exploring Light Fidelity (Li-Fi) technology for wireless communication. Comprehensive theoretical study including documentation, analysis, and presentation of Li-Fi concepts and applications.',
       tech: ['Research', 'Documentation', 'Analysis', 'Presentation'],
       gradient: 'from-blue-500 to-cyan-600',
-    },
-    {
-      title: 'Service Website with RBAC',
-      description: 'Professional service website implementing Role-Based Access Control (RBAC) for secure user management. Features different access levels and permissions, ensuring proper authorization and data security across the platform.',
-      tech: ['React', 'RBAC', 'Authentication', 'Security'],
-      gradient: 'from-purple-500 to-pink-600',
     },
   ];
 
@@ -61,6 +74,12 @@ const Projects = () => {
                 <h3 className="text-2xl font-bold mb-3 group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:from-blue-500 group-hover:to-purple-600 group-hover:bg-clip-text transition-all duration-300">
                   {project.title}
                 </h3>
+                
+                {project.status && (
+                  <span className="inline-block px-3 py-1 text-xs font-semibold bg-blue-500/20 text-blue-400 rounded-full mb-3 border border-blue-500/30">
+                    {project.status}
+                  </span>
+                )}
                 
                 <p className="text-gray-400 mb-6 leading-relaxed">
                   {project.description}
