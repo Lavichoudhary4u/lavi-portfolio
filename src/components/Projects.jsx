@@ -9,35 +9,46 @@ const Projects = () => {
 
   const projects = [
     {
-      title: 'StudyBridge',
-      description: 'An educational platform currently in development to help students access learning resources seamlessly. Features include organized study notes, curated YouTube videos, and educational content all in one place for enhanced learning experience.',
-      tech: ['React', 'JavaScript', 'YouTube API', 'In Progress'],
-      gradient: 'from-indigo-500 to-blue-600',
+      title: 'VipeTone',
+      description: 'A modern music streaming mobile application built with React Native and Firestore. Features include music playback, playlist management, real-time data synchronization, and an intuitive user interface for seamless music experience.',
+      tech: ['React Native', 'Firestore', 'Mobile App', 'In Progress'],
+      gradient: 'from-purple-500 to-pink-600',
       status: 'In Development',
     },
     {
-      title: 'Restaurant Management System',
-      description: 'A comprehensive restaurant management application where restaurants can view and manage customer orders in real-time. Features include order tracking, status updates, and an intuitive dashboard for efficient restaurant operations.',
-      tech: ['React', 'Node.js', 'JavaScript', 'CSS'],
+      title: 'Food Delivery App',
+      description: 'Comprehensive food delivery application developed during internship at NinjaDeliveries. Built with React Native and Firebase, featuring real-time order tracking, restaurant management, RBAC implementation, and seamless user experience.',
+      tech: ['React Native', 'Firebase', 'RBAC', 'API Integration'],
       gradient: 'from-orange-500 to-red-600',
+      status: 'Completed',
     },
     {
-      title: 'Service Website with WhatsApp API',
-      description: 'Professional service booking website integrated with WhatsApp API for instant notifications. When customers place orders, automatic WhatsApp notifications are sent to the registered service company number for immediate response.',
-      tech: ['React', 'WhatsApp API', 'Node.js', 'Notifications'],
+      title: 'StudyBridge',
+      description: 'Student collaboration platform designed to help students access learning resources and connect with peers. Built with HTML, CSS, JavaScript, Bootstrap, and SQL database for managing user data and educational content.',
+      tech: ['HTML', 'CSS', 'JavaScript', 'Bootstrap', 'SQL'],
+      gradient: 'from-indigo-500 to-blue-600',
+      status: 'Completed',
+    },
+    {
+      title: 'GameZone Hub',
+      description: 'An exciting gaming website built with React, featuring game information, reviews, and community features. Modern UI with smooth animations and responsive design for gaming enthusiasts. Project links will be added soon.',
+      tech: ['React', 'JavaScript', 'CSS', 'Gaming', 'In Progress'],
       gradient: 'from-green-500 to-emerald-600',
+      status: 'In Development',
     },
     {
-      title: 'RBAC Implementation Website',
-      description: 'Secure web application implementing Role-Based Access Control (RBAC) system. Features different user roles with specific permissions, ensuring proper authorization and data security across the platform.',
+      title: 'RBAC Implementation System',
+      description: 'Secure web application implementing Role-Based Access Control developed during NinjaDeliveries internship. Features different user roles with specific permissions, ensuring proper authorization and data security across the platform.',
       tech: ['React', 'RBAC', 'Authentication', 'Security'],
-      gradient: 'from-purple-500 to-pink-600',
+      gradient: 'from-cyan-500 to-blue-600',
+      status: 'Completed',
     },
     {
-      title: 'Li-Fi Research Project',
-      description: 'Academic research project exploring Light Fidelity (Li-Fi) technology for wireless communication. Comprehensive theoretical study including documentation, analysis, and presentation of Li-Fi concepts and applications.',
+      title: 'Li-Fi Communication Research',
+      description: 'Academic research project exploring Light Fidelity (Li-Fi) technology for wireless communication. Comprehensive theoretical study including documentation, analysis, and presentation of Li-Fi concepts and future applications.',
       tech: ['Research', 'Documentation', 'Analysis', 'Presentation'],
-      gradient: 'from-blue-500 to-cyan-600',
+      gradient: 'from-blue-500 to-purple-600',
+      status: 'Completed',
     },
   ];
 
@@ -76,7 +87,11 @@ const Projects = () => {
                 </h3>
                 
                 {project.status && (
-                  <span className="inline-block px-3 py-1 text-xs font-semibold bg-blue-500/20 text-blue-400 rounded-full mb-3 border border-blue-500/30">
+                  <span className={`inline-block px-3 py-1 text-xs font-semibold rounded-full mb-3 border ${
+                    project.status === 'Completed' 
+                      ? 'bg-green-500/20 text-green-400 border-green-500/30' 
+                      : 'bg-blue-500/20 text-blue-400 border-blue-500/30'
+                  }`}>
                     {project.status}
                   </span>
                 )}

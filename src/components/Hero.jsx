@@ -1,12 +1,13 @@
 import { motion } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
+import { heroStats } from '../data/siteConfig';
 
 const Hero = () => {
   return (
     <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden">
       {/* Animated Background Glow */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl animate-pulse"></div>
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
+      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl animate-pulse-slow"></div>
+      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-pulse-slow delay-700"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
         <div className="text-center">
@@ -29,7 +30,7 @@ const Hero = () => {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-2xl sm:text-3xl md:text-4xl text-gray-300 mb-8"
           >
-            Frontend Developer & MCA Student
+            Full Stack & Mobile Developer | MCA Student
           </motion.h2>
 
           <motion.p
@@ -38,28 +39,48 @@ const Hero = () => {
             transition={{ duration: 0.5, delay: 0.4 }}
             className="text-lg sm:text-xl text-gray-400 max-w-2xl mx-auto mb-12"
           >
-            Passionate about creating beautiful, responsive web experiences with modern technologies.
-            Specializing in React, JavaScript, and UI/UX design to bring ideas to life.
+            Building complete web and mobile solutions with React, React Native, Firebase, and SQL.
+            Currently interning at NinjaDeliveries and developing VipeTone music app.
           </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.6 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12"
+            className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center items-center mb-10"
           >
             <a
               href="#projects"
-              className="px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg font-semibold hover:shadow-lg hover:shadow-blue-500/50 transition-all duration-300 transform hover:scale-105"
+              className="px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg font-semibold hover:shadow-lg hover:shadow-blue-500/50 transition-all duration-300 transform hover:scale-105 shimmer-btn"
             >
               View Projects
             </a>
             <a
               href="#contact"
-              className="px-8 py-4 glass rounded-lg font-semibold hover:bg-white/10 transition-all duration-300 transform hover:scale-105 border border-white/20"
+              className="px-8 py-4 glass rounded-lg font-semibold hover:bg-white/10 transition-all duration-300 transform hover:scale-105 border border-white/20 shimmer-border"
             >
               Contact Me
             </a>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.7 }}
+            className="flex flex-wrap justify-center gap-4 mb-12"
+          >
+            {heroStats.map((stat, i) => (
+              <div
+                key={stat.label}
+                className="glass px-6 py-3 rounded-xl border border-white/10 hover:border-blue-500/30 transition-all duration-300 hover:glow-blue"
+                style={{ animationDelay: `${i * 100}ms` }}
+              >
+                <p className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+                  {stat.value}
+                </p>
+                <p className="text-sm text-gray-400">{stat.label}</p>
+              </div>
+            ))}
           </motion.div>
 
           <motion.div
